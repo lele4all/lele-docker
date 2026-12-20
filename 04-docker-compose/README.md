@@ -10,9 +10,10 @@ orchestrators such as Kubernetes.
 | --- | --- | --- |
 | [00 — Prerequisites](00-prerequisites/README.md) | Check your Compose installation and read and write YAML | 1–2 h |
 | [01 — Beginner](01-beginner/README.md) | Write a `compose.yaml`, run several services together, and build images with Compose | 4–5 h |
+| [02 — Intermediate](02-intermediate/README.md) | Configure, order, and develop a multi-service application the way teams do at work | 5–6 h |
+| [Interview preparation](interview/README.md) | Answer common interview questions about Compose and explain your reasoning | 1 h |
 
-Level `02-intermediate` (env files, startup order with health checks, profiles, `watch`) and interview questions are
-in progress. Level `03-advanced` (secrets, development versus production configuration) comes after them. The guided project, the
+Level `03-advanced` (secrets, development versus production configuration) is planned next. The guided project, the
 LeLe Shop catalog service with PostgreSQL, will live in `02-intermediate/guided-project/`
 ([ADR-0004](../docs/adr/0004-guided-project-application-stack.md)). Level `05-real-world-projects` comes after the first
 milestone. This topic has no `04-expert` level.

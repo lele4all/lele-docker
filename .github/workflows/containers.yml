@@ -62,5 +62,11 @@ jobs:
           fi
           for file in "${files[@]}"; do
             echo "Validating $file"
-            docker compose -f "$file" config --quiet
+            # Projects that need a .env file ship a .env.example with fake values next to compose.yaml.
+            example="$(dirname "$file")/.env.example"
+            if [ -f "$example" ]; then
+              docker compose -f "$file" --env-file "$example" config --quiet
+            else
+              docker compose -f "$file" config --quiet
+            fi
           done
