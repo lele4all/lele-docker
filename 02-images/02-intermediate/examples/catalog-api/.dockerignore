@@ -1,0 +1,13 @@
+# Keep the build context small and free of secrets.
+# Only what the Dockerfile copies is needed: requirements.txt, healthcheck.py, and app/.
+.git
+.env
+.env.*
+!.env.example
+**/__pycache__
+**/*.pyc
+.venv/
+.pytest_cache/
+*.log
+Dockerfile
+.dockerignore
