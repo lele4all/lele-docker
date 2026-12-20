@@ -11,10 +11,17 @@ challenges, and interview questions that focus on understanding *why*, not memor
 
 Part of [LeLe (Let's Learn)](https://github.com/lele4all/lele-playground). Start at the playground if you are new to LeLe.
 
-## Who it is for
+## Who is it for
 
-Developers with basic programming knowledge. You do not need to know Git, the terminal, or Docker yet:
-the first topic's `00-prerequisites` level covers them.
+lele-docker is for anyone who wants to learn Docker in a practical way:
+
+- **Students and beginners** with basic programming knowledge who want to understand containers from scratch.
+- **Developers** who use Docker day to day but want to understand what happens under the hood.
+- **Professionals preparing for interviews** who need to explain containers, images, and Compose with confidence.
+
+**No prior experience required.** You do not need to know Git, the terminal, or Docker yet. The
+[`00-prerequisites`](01-containers/00-prerequisites/README.md) level of the first topic walks you through everything you need
+before your first `docker run`.
 
 ## Topics
 
