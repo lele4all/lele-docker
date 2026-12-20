@@ -48,7 +48,7 @@ Topic folders appear as their first lessons are published. Progress is shown by 
 | [`02-images`](02-images/README.md) | ✅ | ✅ | 🚧 | | | |
 | `03-networking-and-storage` | | | | | | |
 | `04-docker-compose` | | | | | | |
-| `05-container-security` | | | | | | |
+| [`05-container-security`](05-container-security/README.md) | | | | ✅ | | |
 
 Legend: ✅ available · 🚧 in progress · blank: not started.
 
