@@ -1,0 +1,66 @@
+name: containers
+
+# Checks every Dockerfile and Compose file in the repository.
+# Build, test, image scan, and smoke-test jobs are added with the guided project (ADR-0005).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/Dockerfile"
+      - "**/*.Dockerfile"
+      - "**/compose.yaml"
+      - "**/compose.*.yaml"
+      - ".hadolint.yaml"
+      - ".github/workflows/containers.yml"
+  pull_request:
+    paths:
+      - "**/Dockerfile"
+      - "**/*.Dockerfile"
+      - "**/compose.yaml"
+      - "**/compose.*.yaml"
+      - ".hadolint.yaml"
+      - ".github/workflows/containers.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  HADOLINT_IMAGE: hadolint/hadolint:v2.17.0@sha256:fcfb13bca1f605f3eb57d6afe57feb3451d1d4cbdfee1d3bdeeb3e7275b0f569
+
+jobs:
+  dockerfile-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Lint Dockerfiles with hadolint
+        run: |
+          mapfile -t files < <(git ls-files '*Dockerfile' '*.Dockerfile')
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No Dockerfiles found."
+            exit 0
+          fi
+          printf 'Linting %s\n' "${files[@]}"
+          docker run --rm -v "$PWD:/work:ro" -w /work "$HADOLINT_IMAGE" \
+            hadolint --config .hadolint.yaml "${files[@]}"
+
+  compose-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Validate Compose files
+        run: |
+          mapfile -t files < <(git ls-files '*compose.yaml' '*compose.*.yaml')
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No Compose files found."
+            exit 0
+          fi
+          for file in "${files[@]}"; do
+            echo "Validating $file"
+            docker compose -f "$file" config --quiet
+          done

@@ -1,0 +1,9 @@
+version: 2
+updates:
+  # Docker base images and Python packages are added here when the guided project lands (ADR-0005).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
