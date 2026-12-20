@@ -1,9 +1,21 @@
 version: 2
 updates:
-  # Docker base images and Python packages are added here when the guided project lands (ADR-0005).
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
     commit-message:
       prefix: ci
+  # The guided project: base images in the Dockerfile, and Python packages (ADR-0005).
+  - package-ecosystem: docker
+    directory: /04-docker-compose/02-intermediate/guided-project/catalog-service
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+  - package-ecosystem: pip
+    directory: /04-docker-compose/02-intermediate/guided-project/catalog-service
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build

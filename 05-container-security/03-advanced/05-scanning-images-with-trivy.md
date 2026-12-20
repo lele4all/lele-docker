@@ -248,8 +248,8 @@ jobs:
         run: trivy image --no-progress --severity CRITICAL,HIGH --ignore-unfixed --exit-code 1 lele-shop/web:ci
 ```
 
-The `run` commands were tested on a Linux machine. The complete workflow is published with the guided project in
-`04-docker-compose`.
+The `run` commands were tested on a Linux machine. The complete workflow is published with the guided project:
+see [step 6 of the catalog service](../../04-docker-compose/02-intermediate/guided-project/steps/06-continuous-integration.md).
 
 ## Exercise
 

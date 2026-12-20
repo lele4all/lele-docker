@@ -35,6 +35,7 @@ Each step applies one part of what you learned and links back to the lesson.
 | 3 | [A production-ready image](steps/03-a-production-ready-image.md) | Multi-stage, non-root, health check, `.dockerignore` (topic `02`, level `02`) | 60 min |
 | 4 | [Compose the stack](steps/04-compose-the-stack.md) | Health checks, `.env`, private networks (this topic) | 60 min |
 | 5 | [Test the stack](steps/05-test-the-stack.md) | Test stage, integration tests, smoke test (this topic) | 60 min |
+| 6 | [Continuous integration](steps/06-continuous-integration.md) | Build, test, scan, and smoke-test on every change (topic `05`) | 30 min |
 
 Then try the [follow-up challenge](../challenges/02-add-an-orders-service.md): add an orders service on your own.
 

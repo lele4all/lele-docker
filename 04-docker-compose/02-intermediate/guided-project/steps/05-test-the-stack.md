@@ -75,8 +75,6 @@ curl -sf localhost:8000/health                                      # smoke
 docker compose --profile "*" down -v                                # leave nothing behind
 ```
 
-If all five commands succeed, the project works from a clean clone. You have finished the guided project: go back to
-the [project README](../README.md) for the Engineering Decisions and the Interview Talking Points, and present the
-project out loud once, as if in an interview.
+If all five commands succeed, the project works from a clean clone.
 
-Next: the [follow-up challenge](../../challenges/02-add-an-orders-service.md).
+Next: [Step 6 — Continuous integration](06-continuous-integration.md).
