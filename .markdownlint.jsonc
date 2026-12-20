@@ -5,6 +5,7 @@
   "MD013": false,
   // Allow the same heading text in different sections (e.g. "Exercises").
   "MD024": { "siblings_only": true },
-  // Allow inline HTML for <details> blocks in exercises and solutions.
-  "MD033": { "allowed_elements": ["details", "summary", "br"] }
+  // Allow inline HTML for <details> blocks in exercises and solutions,
+  // and a centered, sized logo (<p align="center"><img>) in READMEs.
+  "MD033": { "allowed_elements": ["details", "summary", "br", "p", "img"] }
 }

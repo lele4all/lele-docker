@@ -1,5 +1,9 @@
 # lele-docker
 
+<p align="center">
+  <img src="docs/assets/lele-docker-logo.png" alt="lele-docker logo: an open book drawn as a network of nodes above stacked containers, with the text lele-docker, Let's Learn Docker!" width="280">
+</p>
+
 **lele-docker = Let's Learn Docker.**
 
 lele-docker was created to help students and technology professionals learn Docker through practice and walk into
