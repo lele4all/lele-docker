@@ -12,6 +12,7 @@ By the end of this level you will be able to:
 - Read and extend a multi-service `compose.yaml` with a reverse proxy, an API, a database, separate networks, and limits.
 - Keep optional services out of the default stack with profiles.
 - Develop with `docker compose watch`, so code changes reach the running container without a manual rebuild.
+- Deliver a tested, production-minded service with its database, and explain its trade-offs in an interview.
 
 ## Expected outcome
 
@@ -29,7 +30,7 @@ cd ~/lele-docker/04-docker-compose/02-intermediate/shop-stack
 
 ## Estimated time
 
-5–6 hours.
+5–6 hours, plus 4–5 hours for the guided project.
 
 ## Lessons
 
@@ -44,7 +45,12 @@ cd ~/lele-docker/04-docker-compose/02-intermediate/shop-stack
 Exercises for every lesson, with solutions, are in [exercises/](exercises/README.md).
 When you finish, try the [challenge](challenges/01-fix-a-broken-stack.md): no solution is given.
 
+## Guided project
+
+Put the whole level, and topics `02` and `03`, to work: containerize the
+[LeLe Shop catalog service](guided-project/README.md) with PostgreSQL in five steps, from a naive Dockerfile to a tested
+stack, with Engineering Decisions and Interview Talking Points (about 4–5 hours). Then add an orders service on your own
+in the [follow-up challenge](challenges/02-add-an-orders-service.md).
+
 Images used in this level: `alpine:3.25`, `nginx:1.30-alpine`, `postgres:18-alpine`, and `python:3.15-slim`.
 Commands were run with Docker Engine 29.9 and Docker Compose 5.7 on Linux.
-
-Next: the guided project, the LeLe Shop catalog service, will be added to this level.
