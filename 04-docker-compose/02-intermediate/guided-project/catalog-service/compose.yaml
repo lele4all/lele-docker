@@ -1,0 +1,79 @@
+# LeLe Shop catalog service and its database.
+#   cp .env.example .env && docker compose up -d --build --wait
+#   docker compose --profile test run --rm integration-tests
+name: catalog
+
+services:
+  api:
+    build:
+      context: .
+      target: runtime
+    image: lele-catalog-service:dev
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    environment:
+      DB_HOST: db
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - public
+      - data
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 256m
+
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - db-data:/var/lib/postgresql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 30s
+      start_interval: 1s
+    networks:
+      - data
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+
+  # The integration tests, from the image's test stage. Started only with --profile test.
+  integration-tests:
+    build:
+      context: .
+      target: test
+    image: lele-catalog-service:test
+    profiles:
+      - test
+    environment:
+      BASE_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - public
+
+networks:
+  # The API's published port lives here.
+  public:
+  # internal: no route to or from outside Docker. Only the API can reach the database.
+  data:
+    internal: true
+
+volumes:
+  db-data:
