@@ -1,7 +1,7 @@
 # Building images with Compose
 
 So far every service used an image from Docker Hub. Your own application needs an image built from your code. With a
-`build:` key, Compose runs `docker build` for you and uses the result. Topic `02-images` teaches how to write good
+`build:` key, Compose runs `docker build` for you and uses the result. Topic [`02-images`](../../02-images/README.md) teaches how to write good
 Dockerfiles; here the Dockerfile has only two lines.
 
 ## Learning objectives

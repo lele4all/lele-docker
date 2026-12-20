@@ -44,7 +44,7 @@ inactive profiles, and that anonymous volumes are a common source of leftover di
 
 **Follow-ups:** How do you reset only the database? (`down -v`, or remove that one volume while the project is down.)
 How do you back up a named volume? (Run a temporary container that mounts it and archives it, covered in
-`03-networking-and-storage`.)
+[`03-networking-and-storage`](../../03-networking-and-storage/02-intermediate/03-backup-and-restore.md).)
 
 ## 3. How does one service reach another in Compose, and why does `localhost` not work?
 
@@ -70,7 +70,7 @@ explicitly.
 **Common wrong answer:** "Docker cached the old code, so run `docker system prune`." The build cache is not the
 problem: the build never ran.
 
-**Follow-ups:** The rebuild is slow. What do you check? (Instruction order and `.dockerignore`, covered in `02-images`.)
+**Follow-ups:** The rebuild is slow. What do you check? (Instruction order and `.dockerignore`, covered in [`02-images`](../../02-images/02-intermediate/README.md).)
 
 ## 5. Why does `depends_on` not guarantee that the database is ready?
 
