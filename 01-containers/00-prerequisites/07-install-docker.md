@@ -1,7 +1,7 @@
 # Install Docker
 
 Install Docker on your machine and confirm that it runs a container. After this lesson you are ready for
-`01-beginner`.
+[01 — Beginner](../01-beginner/README.md).
 
 ## Learning objectives
 
