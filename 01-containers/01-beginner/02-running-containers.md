@@ -71,7 +71,7 @@ docker run -d --name web -p 8080:80 nginx:1.30-alpine
 ```
 
 The long value is the container ID. nginx listens on port 80 inside the container; `-p 8080:80` makes it reachable
-on port 8080 of your machine. Open <http://localhost:8080> in your browser, or:
+on port 8080 of your machine. Open `http://localhost:8080` in your browser, or:
 
 ```bash
 curl -I http://localhost:8080
