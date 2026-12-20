@@ -94,7 +94,7 @@ docker compose up -d
 ```
 
 Compose created a network and a container. Both names start with **`hello-compose`, the project name**, taken from
-the folder name. Open <http://localhost:8080> or use `curl`:
+the folder name. Open `http://localhost:8080` in your browser or use `curl`:
 
 ```bash
 curl -s localhost:8080 | grep '<title>'
