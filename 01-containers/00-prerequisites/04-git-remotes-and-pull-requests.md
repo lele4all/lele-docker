@@ -46,7 +46,7 @@ sequenceDiagram
 
 ### 1. Create a GitHub account and sign in from the terminal
 
-1. Create a free account at [github.com](https://github.com/signup).
+1. Create a free account on [GitHub](https://github.com/).
 2. Set up authentication. GitHub does not accept your password from `git`. Follow
    [Connecting to GitHub with SSH](https://docs.github.com/en/authentication/connecting-to-github-with-ssh), or install the
    [GitHub CLI](https://cli.github.com/) and run `gh auth login`, which configures HTTPS credentials for you.
