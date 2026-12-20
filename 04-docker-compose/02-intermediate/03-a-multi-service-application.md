@@ -40,7 +40,8 @@ api:
 ```
 
 The [Dockerfile](shop-stack/api/Dockerfile) is short and runs as the unprivileged `nobody` user. Topic `02-images`
-explains how to make it smaller, cache better, and build in stages.
+explains how to [cache better](../../02-images/02-intermediate/01-build-cache.md) and
+[build in stages](../../02-images/02-intermediate/03-multi-stage-builds.md) for smaller images.
 
 ### Two networks
 

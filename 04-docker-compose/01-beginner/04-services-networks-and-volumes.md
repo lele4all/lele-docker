@@ -1,7 +1,7 @@
 # Services, networks, and volumes
 
 Compose gives every project its own network, so services find each other by **service name**. Named volumes keep data
-when containers are replaced. Topic `03-networking-and-storage` explains how both work; this lesson shows how to use
+when containers are replaced. Topic [`03-networking-and-storage`](../../03-networking-and-storage/README.md) explains how both work; this lesson shows how to use
 them from a Compose file.
 
 ## Learning objectives

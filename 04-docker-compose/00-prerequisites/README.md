@@ -27,10 +27,15 @@ From topic `01-containers`:
 | Environment variables, env files, restart policies, resource limits | [01-containers, level 02](../../01-containers/02-intermediate/README.md) |
 | Health checks at runtime | [01-containers, level 03, lesson 4](../../01-containers/03-advanced/04-health-checks.md) |
 
-From topics `02-images` and `03-networking-and-storage`, the basics are enough: what a Dockerfile is and how
-`docker build` uses it, how containers reach each other on a user-defined network by name, and the difference between a
-named volume and a bind mount. Each Compose lesson recalls what it uses, so you can also learn those topics in
-parallel.
+From topics `02-images` and `03-networking-and-storage`, the basics are enough:
+
+| You need | Where it is taught |
+| --- | --- |
+| What a Dockerfile is and how `docker build` uses it | [02-images, level 01](../../02-images/01-beginner/README.md) |
+| Named volumes and bind mounts | [03-networking-and-storage, level 01](../../03-networking-and-storage/01-beginner/README.md) |
+| How containers reach each other by name on a user-defined network | [03-networking-and-storage, level 02](../../03-networking-and-storage/02-intermediate/README.md) |
+
+Each Compose lesson recalls what it uses, so you can also learn those topics in parallel.
 
 ## Estimated time
 
