@@ -128,7 +128,8 @@ docker ps -a --format '{{.Names}} {{.Status}}'   # web Exited (0) ...
 docker rm sleeper web
 ```
 
-`docker stop` sends `SIGTERM` and waits 10 seconds. nginx handles the signal and exits at once with `0`.
+`docker stop` sends a stop signal and waits 10 seconds. nginx handles it and exits at once with `0` (its image uses
+`SIGQUIT` as the stop signal, see [level 03](../../03-advanced/02-graceful-shutdown.md)). `sleep` gets `SIGTERM`.
 `sleep` runs as process 1 in the container, and Linux does not apply default signal actions to process 1, so `sleep`
 ignores `SIGTERM`. After 10 seconds Docker sends `SIGKILL`, and 128 + 9 = `137`.
 

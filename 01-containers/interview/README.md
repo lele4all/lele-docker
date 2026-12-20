@@ -1,6 +1,6 @@
 # Interview preparation — Containers
 
-Ten questions interviewers ask about containers, from junior to senior roles. For each one: the reasoning a good
+Thirteen questions interviewers ask about containers, from junior to senior roles. For each one: the reasoning a good
 answer shows, a common wrong answer, and the follow-up you are likely to get.
 
 Try to answer out loud before you read. Interviewers care more about **why** than about command flags.
@@ -17,6 +17,9 @@ Try to answer out loud before you read. Interviewers care more about **why** tha
 | 8 | [Restart policies](#8-which-restart-policy-would-you-use-and-is-it-enough-for-production) | 02 |
 | 9 | [Data in a container](#9-what-happens-to-data-written-inside-a-container) | 02 |
 | 10 | [Are containers secure?](#10-are-containers-a-security-boundary) | 02 |
+| 11 | [Zombies and `--init`](#11-what-is-a-zombie-process-and-why-do-containers-get-them) | 03 |
+| 12 | [A full disk from logs](#12-a-docker-host-ran-out-of-disk-and-varlibdocker-is-huge-what-happened) | 03 |
+| 13 | [Running but broken](#13-docker-ps-says-up-but-users-get-errors-how-do-you-detect-and-handle-that) | 03 |
 
 ## 1. What is the difference between a container and a virtual machine?
 
@@ -147,6 +150,49 @@ group) is equivalent to root on the host.
 
 **Follow-ups:** How do you run a container as non-root? (`USER` in the Dockerfile, covered in `02-images`.) What does
 `--privileged` do? (Removes most isolation. Avoid it.)
+
+## 11. What is a zombie process, and why do containers get them?
+
+**A good answer:** a zombie is a process that has exited but whose parent has not yet collected its exit status with
+`wait`. Orphaned processes are adopted by PID 1, which must reap them. In a container, PID 1 is usually the
+application, which was not written to reap adopted children, so zombies from short-lived subprocesses (health checks,
+shell-outs, child workers) accumulate. They use no CPU or memory but fill the process table and count against
+`--pids-limit`. Fix: run a minimal init as PID 1 (`--init`, `tini` in the image, `init: true` in Compose) that reaps
+them and forwards signals.
+
+**Common wrong answer:** "A zombie is a process that hangs and uses CPU." That is a stuck process, not a zombie;
+`kill` does nothing to a zombie because it has already exited.
+
+**Follow-ups:** Why not just run `systemd` in the container? (Heavy, needs privileges, and goes against one main process
+per container.) How do you see zombies? (`ps -o pid,ppid,stat,comm` shows state `Z`.)
+
+## 12. A Docker host ran out of disk, and `/var/lib/docker` is huge. What happened?
+
+**A good answer:** check what grew with `docker system df`, then the usual suspects: container logs (the default
+`json-file` driver has no rotation), unused images and build cache, stopped containers, and anonymous volumes. For logs:
+find the large `*-json.log` files, set rotation (`max-size`, `max-file`) or switch to the `local` driver in
+`daemon.json`, and recreate the containers, because the setting applies only to new ones. Long term: ship logs off the
+host, monitor disk usage, and schedule pruning with filters.
+
+**Common wrong answer:** "Delete the log file." The Engine keeps the file open; deleting it may not free space until the
+container restarts, and truncating it under a running Engine can corrupt `docker logs`. Fix the configuration and
+recreate.
+
+**Follow-ups:** How do logs work in Kubernetes? (The kubelet rotates container logs, and a node agent ships them.)
+Why do 12-factor apps log to standard output? (The platform, not the app, decides where logs go.)
+
+## 13. `docker ps` says `Up`, but users get errors. How do you detect and handle that?
+
+**A good answer:** `Up` only means the process is alive. Add a health check that exercises what users depend on (an
+HTTP endpoint), cheap and limited to the container itself. Then something must **act** on it: the Docker Engine alone
+does not restart unhealthy containers. Compose uses health for startup order, Swarm replaces unhealthy tasks,
+Kubernetes uses its own liveness and readiness probes, and on a single host you need monitoring or an external watcher.
+Distinguish "not ready yet" (do not send traffic) from "broken" (restart).
+
+**Common wrong answer:** "Add `--restart always`." Restart policies only react to the process exiting.
+
+**Follow-ups:** What is the risk of a health check that also checks the database? (Cascading failures: every service
+turns unhealthy when one dependency fails.) Liveness versus readiness? (Covered in `lele-kubernetes`.)
 
 ## Further reading
 

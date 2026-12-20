@@ -11,10 +11,10 @@ and installing Docker.
 | [00 — Prerequisites](00-prerequisites/README.md) | Use the terminal, track work with Git and GitHub, and install Docker | 6–8 h |
 | [01 — Beginner](01-beginner/README.md) | Explain what a container is, run containers, and manage their lifecycle | 4–5 h |
 | [02 — Intermediate](02-intermediate/README.md) | Configure, limit, inspect, and clean up containers the way you would at work | 4–5 h |
+| [03 — Advanced](03-advanced/README.md) | Shut down gracefully, rotate logs, and report health the way production platforms expect | 4–5 h |
 | [Interview preparation](interview/README.md) | Answer common interview questions about containers and explain your reasoning | 1–2 h |
 
-Levels `03-advanced` and `04-expert` (PID 1 and signals, logging drivers, namespaces, cgroups, the OCI runtime)
-are planned after the first milestone. This topic has no `05-real-world-projects` level: the first project is in
+Level `04-expert` (namespaces, cgroups, the OCI runtime) is planned after the first milestone. This topic has no `05-real-world-projects` level: the first project is in
 `04-docker-compose`.
 
 ## How to use this topic
