@@ -127,8 +127,12 @@ Simulate a team with a bare repository as the remote, so you can do this without
 <summary>Solution</summary>
 
 ```bash
+rm -rf ~/lele-practice/remote.git ~/lele-practice/teammate   # start clean if you tried before
 git init --bare ~/lele-practice/remote.git
+git -C ~/lele-practice/remote.git rev-parse --is-bare-repository   # must print: true
+
 cd ~/lele-practice/exercise-2
+git remote remove origin 2>/dev/null                         # ignore "No such remote" on a first try
 git remote add origin ~/lele-practice/remote.git
 git push -u origin main
 
@@ -145,6 +149,21 @@ git pull
 ```
 
 Bonus: `git remote set-url origin git@github.com:<your-user>/exercise-2.git` and `git push -u origin main`.
+
+**Why a bare repository?** A bare repository has no working tree, only the history (the contents of a
+`.git` folder). That is what a server such as GitHub keeps. A normal repository has `main` checked out
+in its working tree, so Git refuses a push to that branch, because the files on disk would no longer
+match the branch:
+
+```text
+! [remote rejected] main -> main (branch is currently checked out)
+```
+
+If you see this error, `remote.git` is not bare: it was created with `git init` without `--bare`, or it
+already existed. Running `git init --bare` on an existing normal repository does **not** convert it,
+and `rev-parse --is-bare-repository` still prints `false`. Delete it and run the solution again from
+the first line. Do not set `receive.denyCurrentBranch` to work around the error: that hides the
+mismatch instead of fixing it.
 
 </details>
 
