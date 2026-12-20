@@ -1,0 +1,3 @@
+# Dockerfile lint rules for lele-docker. Lessons may show bad practices on purpose:
+# disable a rule inline with a comment that explains why, never here.
+failure-threshold: warning
