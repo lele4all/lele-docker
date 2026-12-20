@@ -48,7 +48,7 @@ When you finish, try the [challenge](challenges/01-fix-a-broken-stack.md): no so
 ## Guided project
 
 Put the whole level, and topics `02` and `03`, to work: containerize the
-[LeLe Shop catalog service](guided-project/README.md) with PostgreSQL in five steps, from a naive Dockerfile to a tested
+[LeLe Shop catalog service](guided-project/README.md) with PostgreSQL in six steps, from a naive Dockerfile to a tested
 stack, with Engineering Decisions and Interview Talking Points (about 4–5 hours). Then add an orders service on your own
 in the [follow-up challenge](challenges/02-add-an-orders-service.md).
 
