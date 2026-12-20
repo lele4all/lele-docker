@@ -1,7 +1,13 @@
 # lele-docker
 
-**Learn Docker by doing.** Run containers, build images, connect services, and compose a real application,
-from your first `docker run` to production concerns.
+**lele-docker = Let's Learn Docker.**
+
+lele-docker was created to help students and technology professionals learn Docker through practice and walk into
+technical interviews with confidence. You will run containers, build images, connect services, and compose a real
+application, step by step, from your first `docker run` to production concerns. Every topic includes hands-on exercises,
+challenges, and interview questions that focus on understanding *why*, not memorizing commands.
+
+*Learn by doing. Build by practicing. Grow by sharing.*
 
 Part of [LeLe (Let's Learn)](https://github.com/lele4all/lele-playground). Start at the playground if you are new to LeLe.
 
