@@ -33,7 +33,8 @@ flowchart TB
 
 **The build cache.** Docker reuses a step's previous result when the instruction and its inputs did not change. For
 `COPY`, the input is the content of the copied files. When a step runs again, **every step after it runs again too**,
-because each layer is built on top of the previous one. Lesson 1 of the next level uses this to order instructions.
+because each layer is built on top of the previous one.
+[Lesson 1 of the next level](../02-intermediate/01-build-cache.md) uses this to order instructions.
 
 ## Example
 
