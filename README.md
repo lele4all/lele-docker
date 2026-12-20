@@ -44,7 +44,7 @@ Topic folders appear as their first lessons are published. Progress is shown by 
 
 | Topic | 00 | 01 | 02 | 03 | 04 | 05 |
 | --- | :-: | :-: | :-: | :-: | :-: | :-: |
-| [`01-containers`](01-containers/README.md) | ✅ | ✅ | ✅ | | | |
+| [`01-containers`](01-containers/README.md) | ✅ | ✅ | ✅ | ✅ | | |
 | `02-images` | | | | | | |
 | `03-networking-and-storage` | | | | | | |
 | `04-docker-compose` | | | | | | |
