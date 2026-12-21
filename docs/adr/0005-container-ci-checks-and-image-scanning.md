@@ -48,7 +48,8 @@ Rules for every workflow:
 
 - Third-party actions and tool images are pinned by commit SHA or image digest.
 - `permissions` default to `contents: read`.
-- No image is pushed to a registry before the advanced levels.
+- No lesson pushes an image to a registry before the advanced levels. The one image this repository publishes itself
+  is the catalog service, under the terms of the 2026-12-21 amendment below.
 
 ### Consequences
 
@@ -56,3 +57,22 @@ Rules for every workflow:
 - Good, because the supply-chain incident becomes a real case study for `02-images` level `03`.
 - Bad, because pinned tools need manual or Dependabot updates. Dependabot covers actions; tool versions are
   reviewed quarterly.
+
+## Amendment 2026-12-21: publishing the catalog service image
+
+The original rule said that no image is pushed to a registry before the advanced levels. Ecosystem
+[ADR-0012](https://github.com/lele4all/lele-playground/blob/main/docs/adr/0012-sharing-application-images-between-repositories.md)
+makes this repository the owner of `ghcr.io/lele4all/lele-shop-catalog`, which `lele-kubernetes` deploys, so a third
+workflow is added:
+
+| Workflow | Checks | Runs on |
+| --- | --- | --- |
+| `release-catalog` | Everything in `containers`, then a Trivy scan and a start of the `linux/amd64` and `linux/arm64` images | A `catalog-vX.Y.Z` tag on a commit of `main` |
+
+- The image is pushed by digest, without a tag. It gets its version tag only after both platforms pass the checks, so
+  the tagged bytes are the checked bytes. A failed release can leave an untagged image in the registry, which no
+  consumer refers to.
+- A published version is never overwritten, and there is no `latest` tag. A fix is a new version.
+- `packages: write` is granted to the publishing job only. It uses the short-lived `GITHUB_TOKEN`, so there is no
+  registry password to store.
+- `arm64` is built and started under QEMU emulation. Its unit and integration tests run on `amd64` only.

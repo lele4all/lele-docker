@@ -128,7 +128,25 @@ port, so only the API can reach it.
 - No pagination, update, or delete on products. They add code, not Docker learning.
 - No authentication: the service is only published on `127.0.0.1`. An API gateway handles it in later LeLe projects.
 - A connection pool, a migration tool, and structured JSON logs come before any production use.
-- The image is not pushed to a registry yet. Publishing to GHCR is an advanced lesson.
+- Pushing an image to a registry yourself is an advanced lesson. The maintainer publishes this one, as described below.
+
+## Published image
+
+Other LeLe repositories deploy this service from `ghcr.io/lele4all/lele-shop-catalog` instead of copying its code
+([ecosystem ADR-0012](https://github.com/lele4all/lele-playground/blob/main/docs/adr/0012-sharing-application-images-between-repositories.md)).
+You do not need it for this project: the steps above build the same image locally.
+
+To release a version, the maintainer tags a commit of `main`:
+
+```bash
+git switch main && git pull
+git tag -a catalog-v1.0.0 -m "catalog service 1.0.0"
+git push origin catalog-v1.0.0
+```
+
+The [`release-catalog`](../../../.github/workflows/release-catalog.yml) workflow repeats the CI checks, builds the
+image for `linux/amd64` and `linux/arm64`, scans and starts both, and publishes the version. Its run summary shows the
+exact reference, tag and digest, that consumers pin. A published version never changes: a fix is a new version.
 
 ## Interview Talking Points
 
