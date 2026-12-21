@@ -39,6 +39,9 @@ git ls-files '*compose.yaml' | xargs -r -I{} docker compose -f {} config --quiet
 
 The `docs-quality` and `containers` GitHub Actions workflows run the same checks.
 
+`release-catalog` publishes `ghcr.io/lele4all/lele-shop-catalog` when a `catalog-vX.Y.Z` tag is pushed. Never push such a
+tag without the maintainer's approval: a published version cannot be changed ([ADR-0005](docs/adr/0005-container-ci-checks-and-image-scanning.md)).
+
 ## Workflow
 
 - Trunk-based development: short-lived branches from `main`, one pull request per lesson group.

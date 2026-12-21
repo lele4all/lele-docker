@@ -13,6 +13,7 @@ on:
       - "**/compose.*.yaml"
       - ".hadolint.yaml"
       - ".github/workflows/containers.yml"
+      - ".github/scripts/**"
       - "04-docker-compose/02-intermediate/guided-project/catalog-service/**"
   pull_request:
     paths:
@@ -22,11 +23,14 @@ on:
       - "**/compose.*.yaml"
       - ".hadolint.yaml"
       - ".github/workflows/containers.yml"
+      - ".github/scripts/**"
       - "04-docker-compose/02-intermediate/guided-project/catalog-service/**"
   schedule:
     # Weekly, so new vulnerabilities in unchanged images are found (ADR-0005).
     - cron: "0 6 * * 1"
   workflow_dispatch:
+  # release-catalog runs these checks before it publishes.
+  workflow_call:
 
 permissions:
   contents: read
@@ -81,9 +85,6 @@ jobs:
     defaults:
       run:
         working-directory: 04-docker-compose/02-intermediate/guided-project/catalog-service
-    env:
-      TRIVY_VERSION: "0.77.0"
-      TRIVY_SHA256: c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
@@ -127,11 +128,7 @@ jobs:
         run: docker compose --profile "*" down -v
 
       - name: Install Trivy
-        run: |
-          curl -sSfLO "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
-          echo "${TRIVY_SHA256}  trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz" | sha256sum --check
-          tar -xzf "trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz" trivy
-          sudo mv trivy /usr/local/bin/
+        run: bash "$GITHUB_WORKSPACE/.github/scripts/install-trivy.sh"
 
       - name: Scan the image
         run: trivy image --no-progress --severity CRITICAL,HIGH --ignore-unfixed --exit-code 1 lele-catalog-service:dev
