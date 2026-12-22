@@ -1,7 +1,7 @@
 # lele-docker
 
 <p align="center">
-  <img src="docs/assets/lele-docker-logo.png" alt="lele-docker logo: an open book drawn as a network of nodes above stacked containers, with the text lele-docker, Let's Learn Docker!" width="280">
+  <img src="docs/assets/lele-docker-logo.png" alt="LeLe logo: an open book drawn as a network of nodes above stacked containers, with the text lele, Let's Learn!" width="280">
 </p>
 
 **lele-docker = Let's Learn Docker.**
@@ -88,3 +88,9 @@ AI coding agents should read [AGENTS.md](AGENTS.md).
 
 - Code: [MIT License](LICENSE)
 - Educational content and documentation: [Creative Commons Attribution 4.0 International](LICENSE-DOCS)
+
+## Trademarks
+
+lele-docker is an independent, open-source learning project. It is not affiliated with, sponsored by, or endorsed by Docker, Inc.
+Docker and the Docker logo are trademarks or registered trademarks of Docker, Inc. in the United States and/or other
+countries. The name is used here only to describe the technology the lessons teach.
