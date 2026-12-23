@@ -28,7 +28,7 @@ Images document the variables they read. The [postgres image](https://hub.docker
 Anyone who can run `docker inspect` on the machine can read every variable, and so can every process inside the
 container. Applications also tend to print their environment in error reports. For learning and local development
 that is acceptable with fake values. In production, use a secret manager or file-based secrets:
-`04-docker-compose` level `03` covers Compose secrets.
+`04-docker-compose` level `03` covers [Compose secrets](../../04-docker-compose/03-advanced/01-secrets.md).
 
 ## Example
 
