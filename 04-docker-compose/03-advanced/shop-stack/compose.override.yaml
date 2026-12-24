@@ -1,0 +1,22 @@
+# Development only. Compose adds this file by itself when you run `docker compose` without -f.
+name: shop-dev
+
+services:
+  web:
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:80"
+
+  api:
+    build: ./api
+    develop:
+      watch:
+        - path: ./api/app.py
+          target: /app/app.py
+          action: sync+restart
+        - path: ./api/requirements.txt
+          action: rebuild
+
+  db:
+    # For a database client on your machine.
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"

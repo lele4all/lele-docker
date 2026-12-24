@@ -40,7 +40,8 @@ to Compose: commit `.env.example` with fake values and comments, ignore `.env`, 
 machine. The [shop stack](shop-stack/README.md) has its own `.gitignore` with `.env`.
 
 > Variables are still readable with `docker inspect` and by every process in the container, as you saw in
-> `01-containers`. That is acceptable with fake local values. Level `03` covers Compose secrets for real ones.
+> `01-containers`. That is acceptable with fake local values. Level `03` covers
+> [Compose secrets](../03-advanced/01-secrets.md) for real ones.
 
 ## Example
 

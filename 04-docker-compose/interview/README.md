@@ -1,6 +1,6 @@
 # Interview preparation — Docker Compose
 
-Ten questions interviewers ask about Docker Compose, from junior to senior roles. For each one: the reasoning a good
+Thirteen questions interviewers ask about Docker Compose, from junior to senior roles. For each one: the reasoning a good
 answer shows, a common wrong answer, and the follow-up you are likely to get.
 
 Try to answer out loud before you read. Interviewers care more about **why** than about command flags.
@@ -17,6 +17,9 @@ Try to answer out loud before you read. Interviewers care more about **why** tha
 | 8 | [Networks for a three-tier stack](#8-how-would-you-design-the-networks-for-a-web-api-and-database-stack) | 02 |
 | 9 | [Optional services](#9-how-do-you-keep-optional-tools-in-a-compose-file-without-starting-them-for-everyone) | 02 |
 | 10 | [`watch` versus bind mounts](#10-how-do-you-get-a-fast-development-loop-with-compose) | 02 |
+| 11 | [What Compose secrets protect](#11-what-do-compose-secrets-protect-that-environment-variables-do-not) | 03 |
+| 12 | [One stack, several environments](#12-how-do-you-run-the-same-stack-in-development-and-production) | 03 |
+| 13 | [Releases on a single server](#13-how-do-you-release-and-roll-back-with-compose-on-a-single-server) | 03 |
 
 ## 1. What problem does Docker Compose solve, and where would you not use it?
 
@@ -94,7 +97,7 @@ for safe defaults and `${VAR:?message}` for values that must be provided, such a
 or from an `.env` file next to `compose.yaml`; the shell wins. Commit `.env.example` with fake values, ignore `.env`.
 Distinguish interpolation (values in the Compose file) from `environment:` and `env_file:` (variables inside the
 container). Environment variables are visible through `docker inspect`, so for real secrets use Compose secrets
-(mounted files) locally and a secret manager in production.
+([mounted files](../03-advanced/01-secrets.md)) locally and a secret manager in production.
 
 **Common wrong answer:** "Put the password in `compose.yaml`, the repository is private." Private repositories are
 cloned to many laptops and CI systems, and Git history keeps the password forever.
@@ -139,7 +142,8 @@ clients, admin UIs, and load generators; anything the application needs to work 
 ends up with a different file.
 
 **Follow-ups:** When would you use several Compose files instead? (When the same service needs different configuration
-per environment, for example `compose.yaml` plus `compose.override.yaml`. Level `03` covers this.)
+per environment, for example `compose.yaml` plus `compose.override.yaml`: see
+[question 12](#12-how-do-you-run-the-same-stack-in-development-and-production).)
 
 ## 10. How do you get a fast development loop with Compose?
 
@@ -154,3 +158,50 @@ Then the image no longer describes what runs, and rollbacks, scanning, and repro
 
 **Follow-ups:** A dependency change does not take effect with `sync`. Why? (Dependencies were installed at build time:
 that file needs a `rebuild` rule.)
+
+## 11. What do Compose secrets protect that environment variables do not?
+
+**A good answer:** a secret is mounted as a file in `/run/secrets/` and only in the services that are granted it. The
+value no longer appears in `docker inspect`, in `docker compose config`, or in the process environment, which child
+processes inherit and crash reports print. It is **not** encryption: with a file source it is a bind mount of a plain
+file, readable by root and by anyone with Docker access on the host. In production, a secret manager stores and audits
+the value, and the application still just reads a file. Mention that the application must support it, usually through a
+`_FILE` variable.
+
+**Common wrong answer:** "Compose secrets are encrypted." Docker Swarm encrypts its secrets at rest; Compose mounts a
+file.
+
+**Follow-ups:** A non-root container cannot read its secret. Why? (The mount keeps the host file's owner and mode, and
+Compose ignores `uid` and `mode` for file sources.) How do you rotate a database password? (Change it in the database
+and in the file. The variable or file of the image is only read when the volume is empty.)
+
+## 12. How do you run the same stack in development and production?
+
+**A good answer:** a base `compose.yaml` with what is true everywhere, `compose.override.yaml` for development, which
+Compose adds automatically, and `compose.prod.yaml`, added with `-f` or `COMPOSE_FILE`. Single values are replaced, maps
+merge by key, and most lists, such as `ports`, are **appended**. So the base must not contain anything an environment
+has to remove; `!override` and `!reset` are the exception for files you cannot change. Review the result with
+`docker compose config`. A senior answer adds that every difference between environments is untested risk, so keep the
+files small.
+
+**Common wrong answer:** "One complete Compose file per environment." They drift, and a fix made in one is forgotten in
+the other.
+
+**Follow-ups:** Production publishes two ports after you changed one. Why? (Lists append.) What happens if someone runs
+plain `docker compose up` on the server? (It uses the development override. Setting `COMPOSE_FILE` in the server's
+`.env`, and not copying the override file there, prevents it.)
+
+## 13. How do you release and roll back with Compose on a single server?
+
+**A good answer:** build and test an image once, give it a version that never changes, and set that version on the
+server. `docker compose up -d --wait` recreates only what changed and exits with an error if a service does not become
+healthy; the rollback is the same command with the previous version. Then name the limits: Compose stops the old
+container before the new one is ready, so each release has a short outage and a bad one lasts until the rollback;
+`restart:` ignores `unhealthy`; and one host is a single point of failure. The database does not roll back, so schema
+changes must work with the previous version of the code.
+
+**Common wrong answer:** "`git pull` and `docker compose up --build` on the server." The server then runs something
+nobody tested, and there is no old image to go back to.
+
+**Follow-ups:** When would you move to Kubernetes? (When you need releases without downtime, more than one host, or
+automatic recovery of hung services, and someone has the time to run it.)

@@ -124,7 +124,9 @@ port, so only the API can reach it.
 
 ### Limitations and future improvements
 
-- Environment variables carry the database password. Level `03` moves it to Compose secrets.
+- Environment variables carry the database password. Level `03` teaches
+  [Compose secrets](../../03-advanced/01-secrets.md), and its
+  [challenge](../../03-advanced/challenges/01-take-the-catalog-to-production.md) applies them to this service.
 - No pagination, update, or delete on products. They add code, not Docker learning.
 - No authentication: the service is only published on `127.0.0.1`. An API gateway handles it in later LeLe projects.
 - A connection pool, a migration tool, and structured JSON logs come before any production use.
