@@ -50,7 +50,10 @@ Topic folders appear as their first lessons are published. Progress is shown by 
 | [`04-docker-compose`](04-docker-compose/README.md) | ✅ | ✅ | ✅ | ✅ | | |
 | [`05-container-security`](05-container-security/README.md) | | | | ✅ | | |
 
-Legend: ✅ available · 🚧 in progress · blank: not started.
+Levels: `00` prerequisites · `01` beginner · `02` intermediate · `03` advanced · `04` expert · `05` real-world projects.
+See [what you achieve at each level](https://github.com/lele4all/lele-playground/blob/main/docs/conventions/repository-layout.md#levels-are-applied-per-topic).
+
+Status: ✅ available · 🚧 in progress · blank: not started.
 
 ## Learning environment
 
