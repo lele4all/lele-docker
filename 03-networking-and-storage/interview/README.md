@@ -1,6 +1,6 @@
 # Interview preparation — Networking and storage
 
-Ten questions interviewers ask about container networking and storage, from junior to senior roles. For each one: the
+Thirteen questions interviewers ask about container networking and storage, from junior to senior roles. For each one: the
 reasoning a good answer shows, a common wrong answer, and the follow-up you are likely to get.
 
 Try to answer out loud before you read. Interviewers care more about **why** than about command flags.
@@ -17,6 +17,9 @@ Try to answer out loud before you read. Interviewers care more about **why** tha
 | 8 | [`localhost` in a container](#8-the-application-in-a-container-cannot-reach-localhost5432-why) | 02 |
 | 9 | [Backing up a containerized database](#9-how-do-you-back-up-a-database-that-runs-in-a-container) | 02 |
 | 10 | [Publishing a database port](#10-what-is-wrong-with-publishing-a-database-on--p-54325432) | 02 |
+| 11 | [`ufw` does not block a container](#11-you-blocked-port-8080-with-ufw-but-the-container-still-answers-from-outside-why) | 03 |
+| 12 | [A connection fails](#12-one-container-cannot-connect-to-another-how-do-you-find-the-cause) | 03 |
+| 13 | [Where to put data](#13-where-do-you-put-data-writable-layer-tmpfs-volume-or-object-storage) | 03 |
 
 ## 1. What is the difference between `EXPOSE` and `-p`?
 
@@ -152,6 +155,47 @@ constantly; weak or default passwords and unpatched versions are found fast.
 **Follow-ups:** How would you check what a host exposes? (`docker ps` ports column, `ss -tln`, and a scan from another
 machine.) How does Docker publish ports on Linux? (NAT rules in the host firewall; see
 [Packet filtering and firewalls](https://docs.docker.com/engine/network/packet-filtering-firewalls/).)
+
+## 11. You blocked port 8080 with `ufw`, but the container still answers from outside. Why?
+
+**A good answer:** Docker publishes ports with NAT. The destination is rewritten to the container's address before the
+kernel chooses between "for this host" and "forward", so the packet goes through the `FORWARD` chain and never reaches
+`INPUT`, where `ufw` puts its rules. Fix it from the outside in: do not publish, publish on `127.0.0.1` or a private address,
+use a firewall outside the host, or add rules in the `DOCKER-USER` chain. There the port is already the container's, so match the
+original one with `conntrack --ctorigdstport`. Prove it with packet counters and a test from another machine.
+
+**Common wrong answer:** "Set `iptables: false` in the daemon." It removes the rules that make published ports, internet
+access, and isolation work.
+
+**Follow-ups:** What happens to your rule after a reboot? (It is gone unless you save it.) Does a cloud security group have
+the same problem? (No: it filters before the packet reaches the host.)
+
+## 12. One container cannot connect to another. How do you find the cause?
+
+**A good answer:** read the exact error, because it names the layer. "Could not resolve host" is the name: usually different
+networks or the default bridge. A timeout while connecting is the path: a firewall or an old address. "Connection refused" is
+the port: name and path work, but nobody listens there, or only on `127.0.0.1`. A timeout after connecting is the application.
+Then get evidence with a toolbox container that joins the target's network namespace
+(`docker run --network container:NAME`): `ss -tln` for listening sockets and `tcpdump` to see who stays silent.
+
+**Common wrong answer:** "Restart it and see." It may hide the fault, and it destroys the evidence.
+
+**Follow-ups:** Small requests work, large ones hang. What do you suspect? (The MTU, often with a VPN.) The port is open, so is the
+service healthy? (No: the kernel accepts connections even for a stuck process.)
+
+## 13. Where do you put data: writable layer, `tmpfs`, volume, or object storage?
+
+**A good answer:** ask how long it must live and who needs it. Scratch and test data can go in a `tmpfs`, with a size, because
+it counts against the container's memory limit and is lost at restart. Data that must survive the container goes in a volume,
+mounted read-only or with `volume-subpath` where a container needs less. Files needed by several servers fit object storage
+better than a shared volume. The writable layer is for nothing you care about. A senior answer adds ownership: an empty volume takes
+its owner from the image, so a non-root image must create the folder with the right owner.
+
+**Common wrong answer:** "A `tmpfs` is faster, so use it for the database." For a test database, yes; in production one
+restart deletes everything.
+
+**Follow-ups:** What happens when a `tmpfs` without a size fills up? (The process is killed at the memory limit, exit code
+137.) Can two PostgreSQL containers share a volume? (Never: they would corrupt the data.)
 
 ## Further reading
 
