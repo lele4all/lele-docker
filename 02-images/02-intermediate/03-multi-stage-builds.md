@@ -143,7 +143,7 @@ for example its own compiled bytecode (`*.pyc`): the slim base image ships pip w
 | `catalog-api:0.1.0` (two stages, the example) | 210 MB | 50.6 MB |
 
 Most of both images is the shared `python:3.15-slim` base (185 MB). Shrinking it further means a different base,
-such as a distroless image, which is a topic of level 03.
+such as a [distroless image](../03-advanced/01-minimal-and-distroless-bases.md), which is a topic of level 03.
 
 ## Exercise
 

@@ -58,7 +58,8 @@ A scanner runs with access to your images and, in CI, your secrets. In March 202
 compromised ([GHSA-69fq-xp46-6x23](https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23)).
 That is why LeLe installs the CLI directly, pins its version, and checks it against a checksum. A checksum written into
 your own workflow is stronger than one downloaded next to the binary, because an attacker who replaces a release file
-can replace the checksum file too. Verifying signatures with `cosign` is covered in level `04`.
+can replace the checksum file too. A signature is stronger still: see
+[sign and verify images](../../02-images/03-advanced/04-sign-and-verify-images.md).
 
 ## Example
 
