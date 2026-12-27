@@ -170,6 +170,34 @@ docker rm -f hours
 Both commands use the digest. If you verify a **tag** and then run the tag, it can move in between. In a cluster, an
 admission controller does this check for every image, so nobody can skip it.
 
+### Verify an image that others signed
+
+Google signs the distroless images keyless. Check the base image of `store-hours` before you build on it. This needs
+internet access, but no key and no account:
+
+```bash
+base=gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
+cosign verify "$base" \
+  --certificate-oidc-issuer https://accounts.google.com \
+  --certificate-identity keyless@distroless.iam.gserviceaccount.com > /dev/null
+echo "exit code: $?"
+cosign verify "$base" \
+  --certificate-oidc-issuer https://accounts.google.com \
+  --certificate-identity someone@example.com > /dev/null
+```
+
+```text
+...
+  - Existence of the claims in the transparency log was verified offline
+  - The code-signing certificate was verified using trusted certificate authority certificates
+exit code: 0
+Error: no matching signatures: none of the expected identities matched what was in the certificate, got subjects [keyless@distroless.iam.gserviceaccount.com] with issuer https://accounts.google.com
+```
+
+Instead of a public key, you state **who** must have signed and **which login service** vouches for them. Take the
+expected identity from the project's own documentation, never from the error message: that one only tells you who signed,
+not whether you should trust them.
+
 ### Clean up
 
 Keep everything if you will do the exercise or the challenge. Otherwise:
