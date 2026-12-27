@@ -1,6 +1,6 @@
 # Interview preparation — Images
 
-Ten questions interviewers ask about images and Dockerfiles, from junior to senior roles. For each one: the reasoning a
+Thirteen questions interviewers ask about images and Dockerfiles, from junior to senior roles. For each one: the reasoning a
 good answer shows, a common wrong answer, and the follow-up you are likely to get.
 
 Try to answer out loud before you read. Many of these questions start with "how would you improve this Dockerfile?":
@@ -18,6 +18,9 @@ practice by reviewing the Dockerfile in the [challenge](../02-intermediate/chall
 | 8 | [Secrets in images](#8-how-do-secrets-end-up-in-images-and-how-do-you-prevent-it) | 02 |
 | 9 | [Running as root](#9-why-should-a-container-not-run-as-root-and-how-do-you-change-it) | 02 |
 | 10 | [`HEALTHCHECK` without `curl`](#10-how-do-you-add-a-health-check-to-a-minimal-image) | 02 |
+| 11 | [Choosing a base image](#11-how-do-you-choose-between-slim-alpine-distroless-and-scratch) | 03 |
+| 12 | [Releasing an image](#12-how-do-you-make-sure-production-runs-exactly-the-image-you-tested) | 03 |
+| 13 | [SBOM, provenance, and signatures](#13-what-do-an-sbom-provenance-and-a-signature-each-give-you) | 03 |
 
 ## 1. What is an image layer, and why does it matter?
 
@@ -152,6 +155,49 @@ to every container.
 
 **Follow-ups:** How do the image's settings interact with `docker run --health-*`? (Runtime options override them;
 `--no-healthcheck` disables the check.)
+
+## 11. How do you choose between slim, Alpine, distroless, and `scratch`?
+
+**A good answer:** start from what the application needs at runtime. A static binary fits `scratch`, or
+`distroless/static` when it needs certificates or time zones. An interpreted language usually starts on `slim`: glibc, a
+current language version, and a shell for debugging. Distroless removes the shell and package manager, but ties you to the
+runtime version its distribution ships. Alpine is small, but musl breaks some prebuilt packages. Then compare who patches
+the base, how fast, and how your team debugs it.
+
+**Common wrong answer:** "The smallest one, because it has the fewest vulnerabilities." A distroless Python image can show
+**more** findings than slim: Debian's Python is a package the scanner knows, while the official image compiles Python from
+source, where the scanner sees nothing.
+
+**Follow-ups:** An image on `scratch` starts, but HTTPS calls fail. Why? (No CA certificates.) How do you pin distroless?
+(By digest, because it has no version tags, with a bot that updates it.)
+
+## 12. How do you make sure production runs exactly the image you tested?
+
+**A good answer:** build once, test that image by **digest**, then promote the same digest by adding the version tag, with
+no second build. Deploy `name:version@sha256:...`: the tag is for people, and the digest is what runs. Refuse to overwrite
+a published version, and turn on immutable tags where the registry has them. For several platforms, the digest is the one
+of the index, so it covers all of them. The March 2026 `trivy-action` incident is a good example: attackers moved 76
+version tags, and references pinned by commit SHA or digest were not affected.
+
+**Common wrong answer:** "We use version tags instead of `latest`." A version tag can be moved as easily as `latest`.
+
+**Follow-ups:** What does `exec format error` mean? (The image is for another processor.) How do you build for ARM on an
+x86 machine? (Cross-compile if the language can, otherwise QEMU emulation or a native builder.)
+
+## 13. What do an SBOM, provenance, and a signature each give you?
+
+**A good answer:** the SBOM says **what** is inside, so you can answer "are we affected?" without pulling every image.
+Provenance says **how** it was built: source commit, base image digests, and parameters. A signature says **who** vouches
+for it, and because it covers the digest of the index, it protects the other two from being swapped. A senior answer names
+the limits: an SBOM misses what its tool does not recognize, detailed provenance records build arguments, and a signature
+does not mean "safe". None of it helps unless something verifies the signature before deployment.
+
+**Common wrong answer:** "The image is signed, so it has no vulnerabilities." It only proves the origin. A compromised
+build job signs malware with a valid signature.
+
+**Follow-ups:** Key pair or keyless signing? (Keyless ties the signature to an identity such as a CI workflow and leaves no
+long-lived key to steal, but needs Sigstore's services and writes to a public log.) What do you do if the signing key leaks?
+(Replace the trusted public key first, then sign the current images again.)
 
 ## Further reading
 

@@ -6,6 +6,13 @@ updates:
       interval: weekly
     commit-message:
       prefix: ci
+  # A digest-pinned base image gets patches only when someone updates the digest.
+  - package-ecosystem: docker
+    directory: /02-images/03-advanced/examples/store-hours
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
   # The guided project: base images in the Dockerfile, and Python packages (ADR-0005).
   - package-ecosystem: docker
     directory: /04-docker-compose/02-intermediate/guided-project/catalog-service

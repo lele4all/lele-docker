@@ -11,10 +11,11 @@ you build your own.
 | [00 — Prerequisites](00-prerequisites/README.md) | Check that you have what this topic needs | 15 min |
 | [01 — Beginner](01-beginner/README.md) | Write a Dockerfile, build and run your image, read its layers, and tag versions | 4–5 h |
 | [02 — Intermediate](02-intermediate/README.md) | Build images that rebuild fast, stay small, run as non-root, and report their health | 5–6 h |
+| [03 — Advanced](03-advanced/README.md) | Choose minimal bases, publish for several platforms by digest, attach an SBOM and provenance, and sign images | 5–6 h |
 | [Interview preparation](interview/README.md) | Answer common interview questions about images and Dockerfiles | 1–2 h |
 
-Levels `03-advanced` (SBOM, image scanning, signing, minimal and distroless bases) and `04-expert` (BuildKit, the OCI
-image specification) are planned after the first milestone. Publishing images to a registry is also an advanced topic.
+Level `04-expert` (BuildKit, the OCI image specification) is planned. Scanning images is taught in
+[05 — Container security](../05-container-security/03-advanced/05-scanning-images-with-trivy.md).
 
 ## How to use this topic
 
