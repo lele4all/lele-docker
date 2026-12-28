@@ -11,10 +11,11 @@ data disappears with the container.
 | [00 — Prerequisites](00-prerequisites/README.md) | Check that you have what this topic needs | 15 min |
 | [01 — Beginner](01-beginner/README.md) | Publish ports, keep data in volumes, and share files with bind mounts | 3–4 h |
 | [02 — Intermediate](02-intermediate/README.md) | Connect containers on private networks by name, and back up and restore their data | 3–4 h |
+| [03 — Advanced](03-advanced/README.md) | Isolate network zones, filter published ports, debug connections, and use `tmpfs` and shared volumes safely | 5–6 h |
 | [Interview preparation](interview/README.md) | Answer common interview questions about container networking and storage | 1–2 h |
 
-Levels `03-advanced` (network isolation, `tmpfs`, read-only file systems) and `04-expert` (virtual Ethernet pairs
-and bridges, overlay file systems) are planned after the first milestone. This topic has no `05-real-world-projects`
+Level `04-expert` (virtual Ethernet pairs and bridges, overlay file systems) is planned. Read-only root file systems are in
+[`05-container-security`](../05-container-security/03-advanced/04-read-only-root-file-systems.md). This topic has no `05-real-world-projects`
 level: the first project is in `04-docker-compose`.
 
 ## How to use this topic
